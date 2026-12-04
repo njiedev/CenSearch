@@ -46,9 +46,9 @@ Strands owns the decisions that require reading unfamiliar pages: route choice,
 recipient research, page context and reply classification. Its recipient tools
 fetch pages with a request budget, inspect policy/contact pages, and query DNS,
 RDAP and platform records. Each proposed recipient includes its evidence.
-The agent receives page text and URLs, never face photos, and never writes the
-legal wording: notices come from fixed templates. Without a model, supported
-operations use an explicitly labelled rule fallback.
+The agent receives page text and URLs (without face photos), and notices come
+from fixed templates rather than model-generated legal text. Without a model,
+supported operations use an explicitly labelled rule fallback.
 
 | Layer | Implementation |
 | --- | --- |
@@ -127,7 +127,7 @@ backend need `VITE_BACKEND=1 npm run build`.
 
 ### Optional providers
 
-Store credentials only in the ignored `backend/.env`, never frontend variables.
+Store credentials only in the ignored `backend/.env`, not in frontend variables.
 The example file lists all settings.
 
 - **Model:** `MODEL_PROVIDER=openai_compatible`,
@@ -195,7 +195,7 @@ Face matching runs on the app host. Only consented FaceCheck discovery uploads
 the selected face photo to that provider. Small thumbnails and heavy occlusion
 can defeat face matching; copy detection helps only when an original is enrolled.
 A different photo of the same person does not support a copyright claim.
-Provider candidates and failed fetches require care, not automatic certainty.
+Provider candidates and failed fetches require manual review before acting on them.
 The person accepts responsibility for each batch's statements.
 
 This is a hackathon build with shared deployment access, not a multi-tenant
